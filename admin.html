@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لوحة الإدارة، SmartBroker</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1F3C">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/admin.css">
+<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'js'</script>
+</head>
+<body class="app admin">
+<a class="skip" href="#view">انتقل إلى المحتوى</a>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="logo" href="#home" aria-label="SmartBroker، لوحة الإدارة"><svg viewBox="0 0 38 38" width="38" height="38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#F28A2E"/><path d="M19 9l9 5v10l-9 5-9-5V14l9-5zM10 14l9 5 9-5M19 19v10" stroke="#0A1F3C" stroke-width="2" stroke-linejoin="round"/></svg><b dir="ltr">Smart<span>Broker</span></b></a>
+    <p class="who-am" id="whoami"></p>
+    <nav id="nav" aria-label="أقسام الإدارة"></nav>
+    <div class="sfoot"><a href="index.html" id="tosite"></a><button type="button" id="out"></button></div>
+  </aside>
+  <div class="veil" id="veil"></div>
+  <div class="body">
+    <header class="bar">
+      <button class="burger" type="button" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="side"><i></i><i></i></button>
+      <h1 id="title" tabindex="-1">لوحة الإدارة</h1>
+      <form id="quick" role="search"><label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></svg><span class="vh">ابحث برقم التتبّع أو الزبون</span><input id="qq" placeholder="رقم التتبّع أو الزبون" autocomplete="off" maxlength="60"></label></form>
+      <button class="btn go" type="button" id="add" hidden><span>شحنة<b class="long"> جديدة</b></span></button>
+    </header>
+    <main id="view" tabindex="-1"><section class="card"><p class="soft">نفتح لوحة الإدارة…</p></section></main>
+    <p class="sample foot-note"></p>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="تنقّل سريع"></nav>
+<dialog id="sheet" aria-labelledby="sheet-t"></dialog>
+<div class="toasts" id="toasts" role="status"></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/barcode.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

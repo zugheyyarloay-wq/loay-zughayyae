@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حسابي، SmartBroker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1F3C">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'js'</script>
+</head>
+<body class="app">
+<a class="skip" href="#view">انتقل إلى المحتوى</a>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="logo" href="index.html" aria-label="SmartBroker، الموقع الرئيسي"><svg viewBox="0 0 38 38" width="38" height="38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#F28A2E"/><path d="M19 9l9 5v10l-9 5-9-5V14l9-5zM10 14l9 5 9-5M19 19v10" stroke="#0A1F3C" stroke-width="2" stroke-linejoin="round"/></svg><b dir="ltr">Smart<span>Broker</span></b></a>
+    <nav id="nav" aria-label="أقسام الحساب"></nav>
+    <div class="sfoot">
+      <a href="index.html" id="tosite"></a>
+      <button type="button" id="out"></button>
+    </div>
+  </aside>
+  <div class="veil" id="veil"></div>
+  <div class="body">
+    <header class="bar">
+      <button class="burger" type="button" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="side"><i></i><i></i></button>
+      <h1 id="title" tabindex="-1">الرئيسية</h1>
+      <label class="cur"><span>العملة</span><select id="cur"><option value="ILS">شيكل</option><option value="JOD">دينار</option><option value="USD">دولار</option></select></label>
+      <a class="bell" href="#notices" id="bell"></a>
+      <button class="btn go" type="button" id="add"><span>أضف<b class="long"> شحنة</b></span></button>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <p class="sample foot-note"></p>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="تنقّل سريع"></nav>
+
+<dialog id="sheet" aria-labelledby="sheet-t">
+  <form id="new" novalidate>
+    <header><h2 id="sheet-t">أضف شحنة</h2><button type="button" class="x" id="shut" aria-label="إغلاق"></button></header>
+    <p>اكتب رقم التتبّع الذي أعطاك إياه المتجر، لنعرف طردك فور وصوله.</p>
+    <div class="two-f">
+      <div class="f"><label for="n-store">المتجر</label><select id="n-store"><option>SHEIN</option><option>AliExpress</option><option>Temu</option><option>Amazon</option><option value="متجر آخر">متجر آخر</option></select></div>
+      <div class="f"><label for="n-ref">رقم التتبّع من المتجر</label><input id="n-ref" dir="ltr" autocomplete="off" maxlength="40"><em id="e-ref"></em></div>
+      <div class="f wide"><label for="n-items">محتوى الطرد</label><input id="n-items" maxlength="60" placeholder="مثال: ملابس وحذاء"><em id="e-items"></em></div>
+      <div class="f"><label for="n-value">قيمة المشتريات <span id="n-cur"></span></label><input id="n-value" inputmode="decimal" dir="ltr" maxlength="9"><em id="e-value"></em></div>
+      <div class="f"><label for="n-way">طريقة الاستلام</label><select id="n-way"><option value="home">توصيل إلى البيت</option><option value="point">نقطة قريبة</option></select></div>
+    </div>
+    <div class="acts"><button class="btn go" type="submit"><span>أضف الشحنة</span></button><button class="btn quiet" type="button" id="cancel"><span>إلغاء</span></button></div>
+  </form>
+</dialog>
+<div class="toasts" id="toasts" role="status"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
