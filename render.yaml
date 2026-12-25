@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smartbroker
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: node --version
+    startCommand: node server.js
+    healthCheckPath: /api/ping
+    disk:
+      name: smartbroker-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: IP_HEADER
+        value: cf-connecting-ip
+      - key: SETUP_KEY
+        generateValue: true
